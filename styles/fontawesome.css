@@ -1,0 +1,4 @@
+/* Required for Next.js */
+svg {
+  display: inline-block;
+}

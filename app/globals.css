@@ -24,3 +24,31 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@keyframes orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0px, 0px);
+  }
+  25% {
+    transform: translate(8px, -6px);
+  }
+  50% {
+    transform: translate(0px, -12px);
+  }
+  75% {
+    transform: translate(-8px, -6px);
+  }
+  100% {
+    transform: translate(0px, 0px);
+  }
+}
+
+.float-animation {
+  animation: float 10s ease-in-out infinite;
+}
+
