@@ -3,52 +3,131 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* Priyems Color Palette */
+  --color-red: #E63946;
+  --color-blue: #1D4ED8;
+  --color-green: #2BA84A;
+  --color-yellow: #FFC121;
+  --color-cream: #F8F4E3;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* === PRIYEMS theme variables & fixes === */
+:root{
+  --pri-red: #E24B3B;
+  --pri-blue: #2A7FFF;
+  --pri-green: #4CAF50;
+  --pri-yellow: #F4C542;
+  --bg-gradient: linear-gradient(135deg, rgba(246,250,244,1) 0%, rgba(255,255,255,1) 100%);
+  --accent-gradient: linear-gradient(90deg, var(--pri-green), var(--pri-yellow));
+  --glass-bg: rgba(255,255,255,0.55);
+  --glass-border: rgba(255,255,255,0.35);
+  --text-color: #24323a;
+  --muted: #6b7a7f;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* base reset (keep existing rules above) */
+html,body{
+  height:100%;
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:var(--text-color);
+  background: var(--bg-gradient);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Glassmorphism card used for "Our Story" / "Mission" sections */
+.glass-card{
+  background: var(--glass-bg);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 30px rgba(2,18,22,0.08);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.glass-card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 18px 50px rgba(2,18,22,0.12);
 }
 
-@keyframes orbit {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+/* Headings & CTA updates to reflect fresh, organic feel */
+h1,h2,h3{ color: #13363a; font-weight:700; letter-spacing: -0.02em; }
+p{ color:var(--muted); line-height:1.6; }
+
+/* Buttons */
+.btn-primary{
+  background: var(--accent-gradient);
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(43,103,87,0.12);
+  cursor: pointer;
+}
+.btn-primary:active{ transform: translateY(1px); }
+
+/* === Glossy floating bubbles (used on About page) === */
+.bubble{
+  position: absolute;
+  border-radius: 50%;
+  overflow: hidden;
+  will-change: transform, opacity;
+  transform-origin: center;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  /* default size — override inline or with utility classes */
+  width: 120px;
+  height: 120px;
+  animation: bubble-float 8s ease-in-out infinite;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
 }
 
-@keyframes float {
-  0% {
-    transform: translate(0px, 0px);
-  }
-  25% {
-    transform: translate(8px, -6px);
-  }
-  50% {
-    transform: translate(0px, -12px);
-  }
-  75% {
-    transform: translate(-8px, -6px);
-  }
-  100% {
-    transform: translate(0px, 0px);
-  }
+/* Glossy fill + subtle rim + specular highlight */
+.bubble--red{ --bubble-color: var(--pri-red); background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.4) 8%, rgba(255,255,255,0.12) 12%, rgba(0,0,0,0.06) 70%), linear-gradient(180deg, #ff7b6b, var(--bubble-color)); box-shadow: inset -8px -6px 18px rgba(255,255,255,0.06), 0 18px 40px rgba(0,0,0,0.12); }
+.bubble--blue{ --bubble-color: var(--pri-blue); background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.4) 8%, rgba(255,255,255,0.12) 12%), linear-gradient(180deg, #72a8ff, var(--bubble-color)); box-shadow: inset -8px -6px 18px rgba(255,255,255,0.06), 0 18px 40px rgba(0,0,0,0.12); }
+.bubble--green{ --bubble-color: var(--pri-green); background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.4) 8%, rgba(255,255,255,0.12) 12%), linear-gradient(180deg, #7fe58a, var(--bubble-color)); box-shadow: inset -8px -6px 18px rgba(255,255,255,0.06), 0 18px 40px rgba(0,0,0,0.12); }
+.bubble--yellow{ --bubble-color: var(--pri-yellow); background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.4) 8%, rgba(255,255,255,0.12) 12%), linear-gradient(180deg, #ffe48a, var(--bubble-color)); box-shadow: inset -8px -6px 18px rgba(255,255,255,0.06), 0 18px 40px rgba(0,0,0,0.12); }
+
+/* Texture overlays — use data-texture attributes on bubble elements to add subtle food textures.
+   Replace url(...) with real texture assets when available. */
+.bubble::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 140%;
+  pointer-events: none;
+}
+.bubble[data-texture="idli"]::after{ background-image: linear-gradient(rgba(255,255,255,0.03), rgba(255,255,255,0.02)), url('/textures/idli-placeholder.png'); }
+.bubble[data-texture="dosa"]::after{ background-image: linear-gradient(rgba(255,255,255,0.03), rgba(255,255,255,0.02)), url('/textures/dosa-placeholder.png'); }
+.bubble[data-texture="dal"]::after{ background-image: linear-gradient(rgba(255,255,255,0.03), rgba(255,255,255,0.02)), url('/textures/dal-placeholder.png'); }
+.bubble[data-texture="leaf"]::after{ background-image: linear-gradient(rgba(255,255,255,0.03), rgba(255,255,255,0.02)), url('/textures/leaf-placeholder.png'); }
+.bubble[data-texture="masala"]::after{ background-image: linear-gradient(rgba(255,255,255,0.03), rgba(255,255,255,0.02)), url('/textures/masala-placeholder.png'); }
+.bubble[data-texture="spices"]::after{ background-image: linear-gradient(rgba(255,255,255,0.03), rgba(255,255,255,0.02)), url('/textures/spices-placeholder.png'); }
+
+/* float animation */
+@keyframes bubble-float{
+  0%{ transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+  50%{ transform: translateY(-18px) translateX(6px) rotate(6deg); opacity: 0.95; }
+  100%{ transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
 }
 
-.float-animation {
-  animation: float 10s ease-in-out infinite;
-}
+/* small variations utilities */
+.bubble--small{ width:60px; height:60px; animation-duration:10s; }
+.bubble--med{ width:100px; height:100px; animation-duration:9s; }
+.bubble--large{ width:160px; height:160px; animation-duration:12s; }
 
+/* positioning helpers for about page layers */
+.about-bubbles{ position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+
+/* Responsive tweaks */
+@media (max-width: 768px){
+  .bubble{ opacity:0.85; }
+  .glass-card{ padding:1rem; border-radius:10px; }
+}
